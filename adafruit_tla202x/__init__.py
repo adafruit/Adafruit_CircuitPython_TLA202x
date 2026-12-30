@@ -272,7 +272,7 @@ class TLA2024:  # pylint:disable=too-many-instance-attributes
         # One Shot mode; switch mode, take a measurement and store it
         self._mode = mode
         self._os = True
-        while self._os:
+        while not self._os:
             pass
 
         self._last_one_shot = self._read_volts()

@@ -246,9 +246,13 @@ class TLA2024:  # pylint:disable=too-many-instance-attributes
         return self._read_volts()
 
     @property
-    def input_channel(self) -> int:
-        """The input channel number (0-4) to measure the voltage at, referenced to GND."""
-        return self._mux
+    def input_channel(self) -> Optional[int]:
+        """The input channel number (0-3) to measure the voltage at, referenced to GND.
+        `None` if `mux` is set to one of the differential inputs."""
+        mux = self._mux
+        if mux < 4:
+            return None
+        return mux - 4
 
     @input_channel.setter
     def input_channel(self, channel: int) -> None:
